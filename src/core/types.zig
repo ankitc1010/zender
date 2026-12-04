@@ -423,7 +423,7 @@ pub const Light = struct {
         .{ .name = "color", .field = "color", .kind = .color3, .unit = .factor, .min = 0, .max = 1e6, .doc = "Light colour, scene-linear RGB", .blend = "r" },
         .{ .name = "energy", .field = "energy", .kind = .float, .min = 0, .max = 1e12, .doc = "Power in W (point, spot, area) or strength in W/m^2 (sun)", .blend = "energy" },
         .{ .name = "radius", .field = "radius", .kind = .float, .unit = .length, .min = 0, .max = 1e6, .doc = "Light size for soft shadows", .blend = "radius" },
-        .{ .name = "spot_size", .field = "spot_size", .kind = .float, .unit = .angle, .min = 1, .max = 180, .doc = "Full spot cone angle", .blend = "spotsize" },
+        .{ .name = "spot_size", .field = "spot_size", .kind = .float, .unit = .angle, .min = std.math.pi / 180.0, .max = std.math.pi, .doc = "Full spot cone angle", .blend = "spotsize" },
         .{ .name = "spot_blend", .field = "spot_blend", .kind = .float, .unit = .factor, .min = 0, .max = 1, .doc = "Softness of the spot edge", .blend = "spotblend" },
         .{ .name = "size", .field = "size", .kind = .float, .unit = .length, .min = 0, .max = 1e6, .doc = "Area light width", .blend = "area_size" },
         .{ .name = "size_y", .field = "size_y", .kind = .float, .unit = .length, .min = 0, .max = 1e6, .doc = "Area light height", .blend = "area_sizey" },

@@ -93,6 +93,21 @@ test "agent loop: build a scene, preview it, export glTF" {
     try testing.expectEqual(server_mod.ErrorCode.permission_denied, outside.tool_error.code);
 }
 
+test "spot_size takes degrees across its 1..180 range" {
+    var f: Fixture = undefined;
+    try f.init();
+    defer f.deinit();
+    const id = try f.createScene();
+    // Angle bounds are stored in radians (see registry.checkRange); spot_size declared them in degrees, so any
+    // cone under ~57 degrees was refused as "below minimum".
+    _ = try f.ok("light.add", try f.fmt("{{\"scene_id\":\"{s}\",\"type\":\"spot\",\"name\":\"Key\",\"properties\":{{\"spot_size\":30}}}}", .{id}));
+    _ = try f.ok("object.set_properties", try f.fmt("{{\"scene_id\":\"{s}\",\"object\":\"Key\",\"data\":{{\"spot_size\":180}}}}", .{id}));
+    const low = try f.call("object.set_properties", try f.fmt("{{\"scene_id\":\"{s}\",\"object\":\"Key\",\"data\":{{\"spot_size\":0.5}}}}", .{id}));
+    try testing.expect(low == .tool_error);
+    const high = try f.call("object.set_properties", try f.fmt("{{\"scene_id\":\"{s}\",\"object\":\"Key\",\"data\":{{\"spot_size\":181}}}}", .{id}));
+    try testing.expect(high == .tool_error);
+}
+
 test "scene.apply is all-or-nothing and names the failing op" {
     var f: Fixture = undefined;
     try f.init();
